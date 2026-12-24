@@ -1,0 +1,246 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", "Times New Roman", serif;
+  --font-sans: "Outfit", system-ui, sans-serif;
+  --color-ink: #000000;
+  --color-paper: #ffffff;
+  --color-anthracite: #171717;
+  --color-mist: #d9d9d9;
+  --color-cobalt: #1b3fe4;
+}
+
+@utility text-hero {
+  font-size: clamp(4.5rem, 12vw, 9.5rem);
+}
+
+@utility text-intro {
+  font-size: clamp(3.4rem, 8vw, 6.5rem);
+}
+
+@utility text-section {
+  font-size: clamp(3.25rem, 7vw, 6.25rem);
+}
+
+@utility leading-display {
+  line-height: 0.84;
+  letter-spacing: -0.045em;
+}
+
+@utility tracking-meta {
+  letter-spacing: 0.18em;
+}
+
+@utility aspect-feature {
+  aspect-ratio: 3 / 2;
+}
+
+@utility aspect-wide {
+  aspect-ratio: 16 / 10;
+}
+
+@utility aspect-bleed {
+  aspect-ratio: 16 / 8;
+}
+
+@utility aspect-portrait {
+  aspect-ratio: 3 / 4;
+}
+
+@utility aspect-tall {
+  aspect-ratio: 2 / 3;
+}
+
+@utility aspect-square {
+  aspect-ratio: 1 / 1;
+}
+
+@utility z-60 {
+  z-index: 60;
+}
+
+@utility z-70 {
+  z-index: 70;
+}
+
+@utility z-80 {
+  z-index: 80;
+}
+
+@utility wordmark-rest {
+  font-size: 0.62em;
+  font-weight: 300;
+}
+
+@utility writing-vertical {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+}
+
+@utility rise {
+  animation: rise 800ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@utility rise-1 {
+  animation-delay: 70ms;
+}
+
+@utility rise-2 {
+  animation-delay: 140ms;
+}
+
+@utility rise-3 {
+  animation-delay: 210ms;
+}
+
+@utility rise-4 {
+  animation-delay: 280ms;
+}
+
+@utility rise-5 {
+  animation-delay: 360ms;
+}
+
+@utility rise-6 {
+  animation-delay: 440ms;
+}
+
+@layer base {
+  html {
+    background: var(--color-ink);
+  }
+
+  body {
+    background: var(--color-ink);
+    color: var(--color-paper);
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-cobalt);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--color-cobalt);
+    color: var(--color-paper);
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.motion-press {
+  transition-property: color, background-color, border-color, opacity, scale;
+  transition-duration: 180ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.motion-press:active:not(:disabled) {
+  scale: 0.96;
+}
+
+.frame-img {
+  transition: transform 700ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .frame-img {
+    transform: scale(1.035);
+  }
+}
+
+.intro-layer {
+  transition: opacity 480ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.intro-layer[data-leaving="true"] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.heart-pop {
+  animation: heart-pop 280ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.viewer-still {
+  animation: still-in 420ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.cover-rise {
+  animation: none;
+}
+
+[data-entered="true"] .cover-rise {
+  animation: rise 900ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(14px);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes heart-pop {
+  0% {
+    scale: 1;
+  }
+  45% {
+    scale: 1.18;
+  }
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes still-in {
+  from {
+    opacity: 0;
+    transform: scale(1.015);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise,
+  .rise-1,
+  .rise-2,
+  .rise-3,
+  .rise-4,
+  .rise-5,
+  .rise-6,
+  .heart-pop,
+  .viewer-still,
+  .cover-rise,
+  [data-entered="true"] .cover-rise {
+    animation: none;
+  }
+
+  .intro-layer,
+  .frame-img,
+  .motion-press {
+    transition: none;
+  }
+
+  .group:hover .frame-img {
+    transform: none;
+  }
+}

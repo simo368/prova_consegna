@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8080/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Villa Aurea — Consegna privata · D.oltre",
+      "hasCanvas": false,
+      "bodyTextLen": 1337,
+      "bodyTextHash": "ee48835fbf598af629f70991de7a268432533af9f94716dc7dc10f96fc9efe50",
+      "bodyTextPrefix": "Vai alla consegna D .oltre STUDIO & BEYOND Consegna privata Vill",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Villa Aurea — Consegna privata · D.oltre",
+      "hasCanvas": false,
+      "bodyTextLen": 1308,
+      "bodyTextHash": "e6f32fa48f8fca75d08160e692f51153cb7dbecda68ea5df78d60c4e4479ecfa",
+      "bodyTextPrefix": "Vai alla consegna D .oltre STUDIO & BEYOND Consegna privata Vill",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-preview.json"
+}
