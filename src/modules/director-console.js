@@ -46,10 +46,23 @@ export function initDirectorConsole({ openLightboxById, closeLightbox, applyCrop
     const controls = document.querySelector('.controls-sticky');
     const headerH = header ? header.getBoundingClientRect().height : 48;
     const controlsH = controls ? controls.getBoundingClientRect().height : 0;
-    return Math.round(headerH + controlsH + 8);
+    return Math.round(headerH + controlsH + 16);
   }
 
-  function smoothCameraScroll(targetY, durationMs = 700) {
+  function computeFramedTargetY(selector, { align = 'top', extraPad = 0 } = {}) {
+    const el = document.querySelector(selector);
+    if (!el) return null;
+    const rect = el.getBoundingClientRect();
+    const stickyOffset = getStickyOffset();
+    const availableH = Math.max(240, window.innerHeight - stickyOffset - 16);
+
+    if (align === 'center' && rect.height <= availableH) {
+      return rect.top + window.scrollY - stickyOffset - (availableH - rect.height) / 2;
+    }
+    return rect.top + window.scrollY - stickyOffset + extraPad;
+  }
+
+  function smoothCameraScroll(targetY, durationMs = 1250, refineOpts = null) {
     if (showcaseRaf) cancelAnimationFrame(showcaseRaf);
     const startY = window.scrollY;
     const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
@@ -65,29 +78,25 @@ export function initDirectorConsole({ openLightboxById, closeLightbox, applyCrop
         showcaseRaf = requestAnimationFrame(step);
       } else {
         showcaseRaf = null;
+        // Re-align subtly if sticky bar compacted during the scroll transition
+        if (refineOpts) {
+          const adjusted = computeFramedTargetY(refineOpts.selector, refineOpts);
+          if (adjusted !== null && Math.abs(adjusted - window.scrollY) > 10) {
+            smoothCameraScroll(adjusted, 360, null);
+          }
+        }
       }
     }
     showcaseRaf = requestAnimationFrame(step);
   }
 
-  function frameElement(selector, { durationMs = 720, align = 'top', extraPad = 0 } = {}) {
-    const el = document.querySelector(selector);
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    const stickyOffset = getStickyOffset();
-    const availableH = window.innerHeight - stickyOffset;
-    let targetY;
-
-    if (align === 'center' && rect.height < availableH) {
-      // Perfectly frame shorter sections dead-center in the visible area below sticky bars
-      targetY = rect.top + window.scrollY - stickyOffset - (availableH - rect.height) / 2;
-    } else {
-      targetY = rect.top + window.scrollY - stickyOffset + extraPad;
-    }
-    smoothCameraScroll(targetY, durationMs);
+  function frameElement(selector, { durationMs = 1250, align = 'top', extraPad = 0 } = {}) {
+    const targetY = computeFramedTargetY(selector, { align, extraPad });
+    if (targetY === null) return;
+    smoothCameraScroll(targetY, durationMs, { selector, align, extraPad });
   }
 
-  function panHorizontalStrip(stripEl, targetLeft, durationMs = 950) {
+  function panHorizontalStrip(stripEl, targetLeft, durationMs = 2200) {
     if (!stripEl) return;
     const startX = stripEl.scrollLeft;
     const maxX = Math.max(0, stripEl.scrollWidth - stripEl.clientWidth);
@@ -243,7 +252,7 @@ export function initDirectorConsole({ openLightboxById, closeLightbox, applyCrop
   document.getElementById('reelStaccoBtn')?.addEventListener('click', triggerStacco);
   document.getElementById('skipStaccoBtn')?.addEventListener('click', endStacco);
 
-  // Fast, Cinema-Calibrated 12s Auto-Showcase (keeps the signature closing End Frame intact)
+  // Slow, Cinema-Calibrated Auto-Showcase (keeps the signature closing End Frame intact)
   function stopAutoShowcase() {
     setState({ autoShowcaseRunning: false, autoSweepActive: false });
     if (showcaseRaf) {
@@ -262,46 +271,59 @@ export function initDirectorConsole({ openLightboxById, closeLightbox, applyCrop
     setState({ autoShowcaseRunning: true, activeFilter: 'all', activeChapter: 'all', activeView: 'editorial' });
     setPanelOpen(false);
     window.scrollTo({ top: 0, behavior: 'instant' });
-    showToast('REC · AUTO-SHOWCASE (ESC PER FERMARE)', 1400);
+    const stripReset = document.getElementById('top10Strip');
+    if (stripReset) stripReset.scrollLeft = 0;
+    showToast('REC · AUTO-SHOWCASE (ESC PER FERMARE)', 1600);
 
-    // 1. Snappy aperture opening straight into Hero & Scoreboard
-    showcaseTimers.push(setTimeout(() => runPreloaderAndIntro({ fast: true }), 60));
+    // 1. Full slow cinematic aperture opening into Hero & Scoreboard
+    showcaseTimers.push(setTimeout(() => runPreloaderAndIntro(), 80));
 
-    // 2. Smooth camera glide precisely framed on Gallery (Editorial Hero Grid)
+    // 2. Smooth slow dolly to Editorial Hero Grid (cleanly framed below sticky bars)
     showcaseTimers.push(
-      setTimeout(() => frameElement('#gallerySection', { durationMs: 750, align: 'top', extraPad: -8 }), 1950)
+      setTimeout(() => frameElement('#showcaseGrid', { durationMs: 1350, align: 'center', extraPad: 0 }), 5000)
     );
 
-    // 3. Rapid-fire view switcher cuts (Editorial -> Grid -> Index -> Editorial)
-    showcaseTimers.push(setTimeout(() => setState({ activeView: 'grid' }), 3150));
-    showcaseTimers.push(setTimeout(() => setState({ activeView: 'index' }), 4050));
-    showcaseTimers.push(setTimeout(() => setState({ activeView: 'editorial' }), 4900));
-
-    // 4. Frame Top 10 Filmstrip cleanly & glide horizontally across cards
+    // 3. Switch to Contact Sheet Grid view & keep cleanly framed
     showcaseTimers.push(
       setTimeout(() => {
-        frameElement('.top10-section', { durationMs: 720, align: 'center' });
-      }, 5450)
+        setState({ activeView: 'grid' });
+        showcaseTimers.push(setTimeout(() => frameElement('#showcaseGrid', { durationMs: 850, align: 'top' }), 260));
+      }, 7600)
+    );
+
+    // 4. Switch to Index Metadata Table & show header row cleanly below sticky bar
+    showcaseTimers.push(
+      setTimeout(() => {
+        setState({ activeView: 'index' });
+        showcaseTimers.push(setTimeout(() => frameElement('#indexViewContainer', { durationMs: 850, align: 'top' }), 260));
+      }, 9500)
+    );
+
+    // 5. Dolly calmly to Top 10 Filmstrip (perfectly centered vertically) & pan horizontally
+    showcaseTimers.push(
+      setTimeout(() => {
+        frameElement('.top10-section', { durationMs: 1350, align: 'center' });
+      }, 11600)
     );
     showcaseTimers.push(
       setTimeout(() => {
         const strip = document.getElementById('top10Strip');
-        if (strip) panHorizontalStrip(strip, Math.min(680, strip.scrollWidth * 0.48), 950);
-      }, 5800)
+        if (strip) panHorizontalStrip(strip, Math.min(760, strip.scrollWidth * 0.52), 2200);
+      }, 13000)
     );
 
-    // 5. Frame RAW VS FINAL studio dead-center with live sweep + grade switching
+    // 6. Dolly calmly to RAW VS FINAL studio (headline + grade buttons + full slider visible)
     showcaseTimers.push(
       setTimeout(() => {
-        frameElement('#rawCompareSection', { durationMs: 760, align: 'center' });
+        frameElement('#rawCompareSection', { durationMs: 1400, align: 'center' });
         setState({ autoSweepActive: true });
-      }, 7000)
+      }, 15600)
     );
-    showcaseTimers.push(setTimeout(() => clickGradePreset('grade-noir'), 7950));
-    showcaseTimers.push(setTimeout(() => clickGradePreset('grade-punch'), 8600));
-    showcaseTimers.push(setTimeout(() => clickGradePreset('grade-cinema'), 9150));
+    showcaseTimers.push(setTimeout(() => clickGradePreset('grade-noir'), 17600));
+    showcaseTimers.push(setTimeout(() => clickGradePreset('grade-floodlight'), 19000));
+    showcaseTimers.push(setTimeout(() => clickGradePreset('grade-cinema'), 20300));
 
-    // 6. Shutter flash into Lightbox Darkroom with AF lock + exact social crop morphs
+    // 7. Shutter flash into Lightbox Darkroom with AF lock + calm exact social crop morphs
     showcaseTimers.push(
       setTimeout(() => {
         setState({ autoSweepActive: false });
@@ -309,13 +331,13 @@ export function initDirectorConsole({ openLightboxById, closeLightbox, applyCrop
         openLightboxById(1);
         setThirdsOverlay(true);
         applyCrop('original');
-      }, 9500)
+      }, 21400)
     );
-    showcaseTimers.push(setTimeout(() => applyCrop('4x5'), 10150));
-    showcaseTimers.push(setTimeout(() => applyCrop('1x1'), 10750));
-    showcaseTimers.push(setTimeout(() => applyCrop('9x16'), 11300));
+    showcaseTimers.push(setTimeout(() => applyCrop('4x5'), 22600));
+    showcaseTimers.push(setTimeout(() => applyCrop('1x1'), 23800));
+    showcaseTimers.push(setTimeout(() => applyCrop('9x16'), 25000));
 
-    // 7. Signature final drop into "THIS IS HOW WE DELIVER." (kept untouched!)
+    // 8. Signature final drop into "THIS IS HOW WE DELIVER." (kept untouched!)
     showcaseTimers.push(
       setTimeout(() => {
         triggerShutterFlash();
@@ -323,10 +345,11 @@ export function initDirectorConsole({ openLightboxById, closeLightbox, applyCrop
           closeLightbox();
           setThirdsOverlay(false);
           applyCrop('original');
+          setState({ activeView: 'editorial' });
           showcaseEndFrame?.classList.remove('is-hidden');
           playSubImpact();
-        }, 90);
-      }, 12000)
+        }, 100);
+      }, 26400)
     );
   });
 

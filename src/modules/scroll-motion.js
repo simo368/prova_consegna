@@ -222,8 +222,7 @@ export function initScrollMotion({ pointer, onAutoSweepTick }) {
 
       const state = getState();
       if (state.autoSweepActive && typeof onAutoSweepTick === 'function') {
-        const sweepSpeed = state.autoShowcaseRunning ? 0.58 : 0.28;
-        let nextPct = state.comparePercent + sweepDir * sweepSpeed;
+        let nextPct = state.comparePercent + sweepDir * 0.28;
         if (nextPct >= 92) {
           nextPct = 92;
           sweepDir = -1;
