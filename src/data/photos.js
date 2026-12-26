@@ -1,5 +1,6 @@
 /**
  * Matchday Photo Archive Catalog & Fallback Generator
+ * All 12 frames belong to one cohesive rainy night derby shoot at the same stadium.
  */
 export const PHOTOS = Object.freeze([
   {
@@ -12,7 +13,7 @@ export const PHOTOS = Object.freeze([
     ts: '22:18:04',
     category: ['all', 'highlights', 'second-half'],
     chapter: '78',
-    url: 'https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1600&q=85',
+    url: './src/assets/photos/01-hero.jpg',
     isHero: true,
   },
   {
@@ -25,7 +26,7 @@ export const PHOTOS = Object.freeze([
     ts: '21:19:42',
     category: ['all', 'highlights', 'first-half'],
     chapter: '34',
-    url: 'https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=1200&q=85',
+    url: './src/assets/photos/02-action.jpg',
   },
   {
     id: 3,
@@ -37,7 +38,7 @@ export const PHOTOS = Object.freeze([
     ts: '20:46:11',
     category: ['all', 'highlights', 'first-half'],
     chapter: 'all',
-    url: 'https://images.unsplash.com/photo-1489944440615-453fc2b6a9a9?auto=format&fit=crop&w=1200&q=85',
+    url: './src/assets/photos/03-crowd.jpg',
   },
   {
     id: 4,
@@ -49,7 +50,7 @@ export const PHOTOS = Object.freeze([
     ts: '21:41:09',
     category: ['all', 'second-half', 'details'],
     chapter: '45',
-    url: 'https://images.unsplash.com/photo-1543326727-cf6c39e8f84c?auto=format&fit=crop&w=1200&q=85',
+    url: './src/assets/photos/04-bench.jpg',
     isMono: true,
   },
   {
@@ -62,7 +63,7 @@ export const PHOTOS = Object.freeze([
     ts: '21:14:55',
     category: ['all', 'details', 'first-half'],
     chapter: '12',
-    url: 'https://images.unsplash.com/photo-1551958219-acbc608c6377?auto=format&fit=crop&w=1200&q=85',
+    url: './src/assets/photos/05-details.jpg',
   },
   {
     id: 6,
@@ -74,7 +75,7 @@ export const PHOTOS = Object.freeze([
     ts: '20:58:23',
     category: ['all', 'highlights', 'first-half'],
     chapter: '12',
-    url: 'https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=1200&q=85',
+    url: './src/assets/photos/06-goal.jpg',
   },
   {
     id: 7,
@@ -86,7 +87,7 @@ export const PHOTOS = Object.freeze([
     ts: '20:40:02',
     category: ['all', 'highlights', 'details'],
     chapter: 'all',
-    url: 'https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1200&q=85',
+    url: './src/assets/photos/07-floodlights.jpg',
   },
   {
     id: 8,
@@ -94,11 +95,11 @@ export const PHOTOS = Object.freeze([
     title: "63' CRUCIAL SAVE",
     frame: 'FR.056',
     min: "63'",
-    focal: '35MM // F/1.4 // 1/1600S // ISO 2000',
+    focal: '200MM // F/2.8 // 1/1600S // ISO 2000',
     ts: '22:02:18',
     category: ['all', 'highlights', 'second-half'],
     chapter: '63',
-    url: 'https://images.unsplash.com/photo-1560272564-c83b66b1ad12?auto=format&fit=crop&w=1200&q=85',
+    url: './src/assets/photos/08-save.jpg',
   },
   {
     id: 9,
@@ -106,35 +107,35 @@ export const PHOTOS = Object.freeze([
     title: "78' COMEBACK",
     frame: 'FR.094',
     min: "78'",
-    focal: '70-200MM // F/2.8 // 1/2000S // ISO 1250',
+    focal: '85MM // F/2.0 // 1/2000S // ISO 1250',
     ts: '22:22:47',
     category: ['all', 'highlights', 'second-half'],
     chapter: '78',
-    url: 'https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=1200&q=85',
+    url: './src/assets/photos/09-comeback.jpg',
   },
   {
     id: 10,
-    code: '10 / WET PITCH DETAIL',
-    title: 'WET PITCH DETAIL',
+    code: "10 / 90' LATE TACKLE",
+    title: "90' LATE TACKLE",
     frame: 'FR.108',
     min: "90'",
-    focal: '85MM // F/1.4 // 1/1600S // ISO 500',
+    focal: '70-200MM // F/2.8 // 1/2000S // ISO 1250',
     ts: '22:34:12',
-    category: ['all', 'highlights', 'details'],
+    category: ['all', 'highlights', 'second-half'],
     chapter: '90',
-    url: 'https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?auto=format&fit=crop&w=1200&q=85',
+    url: './src/assets/photos/10-duel.jpg',
   },
   {
     id: 11,
-    code: '11 / FULL-TIME SALUTE',
-    title: 'FULL-TIME SALUTE',
+    code: "11 / 90+' TOUCHLINE TENSION",
+    title: "90+' TOUCHLINE TENSION",
     frame: 'FR.129',
     min: "90+'",
-    focal: '24-70MM // F/2.8 // 1/1000S // ISO 1600',
+    focal: '35MM // F/1.4 // 1/1000S // ISO 1600',
     ts: '22:41:30',
-    category: ['all', 'highlights', 'second-half'],
+    category: ['all', 'details', 'second-half'],
     chapter: '90',
-    url: 'https://images.unsplash.com/photo-1518604666860-9ed391f76460?auto=format&fit=crop&w=1200&q=85',
+    url: './src/assets/photos/11-touchline.jpg',
   },
   {
     id: 12,
@@ -142,11 +143,11 @@ export const PHOTOS = Object.freeze([
     title: 'POST-MATCH CURVA',
     frame: 'FR.142',
     min: "90+'",
-    focal: '35MM // F/1.8 // 1/500S // ISO 2000',
+    focal: '135MM // F/2.0 // 1/640S // ISO 2000',
     ts: '22:46:05',
     category: ['all', 'highlights', 'second-half'],
     chapter: '90',
-    url: 'https://images.unsplash.com/photo-1556056504-5c7696c4c28d?auto=format&fit=crop&w=1200&q=85',
+    url: './src/assets/photos/12-curva.jpg',
   },
 ]);
 

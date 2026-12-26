@@ -36,7 +36,7 @@ export function initFavorites({ onOpenExportModal }) {
       return;
     }
     const barHeight = favoritesBar.getBoundingClientRect().height || 56;
-    reelControlWrap.style.bottom = `${Math.round(barHeight + 12)}px`;
+    reelControlWrap.style.bottom = `${Math.round(barHeight)}px`;
   }
 
   function renderFavoritesDock(state) {

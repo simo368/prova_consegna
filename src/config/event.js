@@ -20,8 +20,7 @@ export const EVENT_CONFIG = Object.freeze({
     { side: 'away', value: 1, delayMs: 1750 },
     { side: 'home', value: 2, delayMs: 2550 },
   ],
-  compareImageUrl:
-    'https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1600&q=85',
+  compareImageUrl: './src/assets/photos/07-floodlights.jpg',
 });
 
 export const TIMELINE_CHAPTERS = Object.freeze([

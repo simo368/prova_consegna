@@ -11,6 +11,7 @@ import { showToast } from './toast.js';
  * 16s Auto-Showcase choreography, Replay Intro, SFX, 9:16 Safe Zone, Live Brand Editor.
  */
 export function initDirectorConsole({ openLightboxById, closeLightbox, applyCrop }) {
+  const wrap = document.getElementById('reelControlWrap');
   const panel = document.getElementById('reelExpandedPanel');
   const toggleBtn = document.getElementById('reelToggleBtn');
   const soundStatus = document.getElementById('soundStatus');
@@ -37,10 +38,34 @@ export function initDirectorConsole({ openLightboxById, closeLightbox, applyCrop
     document.title = BRAND_CONFIG.titleTemplate(brand, EVENT_CONFIG.shortTitle);
   }
 
+  function setPanelOpen(open) {
+    panel?.classList.toggle('is-hidden', !open);
+    wrap?.classList.toggle('is-panel-open', open);
+    toggleBtn?.setAttribute('aria-expanded', String(open));
+  }
+
   toggleBtn?.addEventListener('click', () => {
-    const isHidden = panel?.classList.toggle('is-hidden');
-    toggleBtn.setAttribute('aria-expanded', String(!isHidden));
+    const willOpen = panel?.classList.contains('is-hidden');
+    setPanelOpen(Boolean(willOpen));
   });
+
+  // Reveal Reel Mode smoothly only when pointer approaches bottom-left corner
+  if (wrap && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    window.addEventListener(
+      'mousemove',
+      (e) => {
+        const nearCorner = e.clientX < 185 && window.innerHeight - e.clientY < 130;
+        const isOpen = wrap.classList.contains('is-panel-open');
+        wrap.classList.toggle('is-revealed', nearCorner || isOpen);
+      },
+      { passive: true }
+    );
+    document.addEventListener('mouseleave', () => {
+      if (!wrap.classList.contains('is-panel-open')) {
+        wrap.classList.remove('is-revealed');
+      }
+    });
+  }
 
   document.getElementById('reelSoundBtn')?.addEventListener('click', () => {
     const next = !getState().soundEnabled;
@@ -64,16 +89,14 @@ export function initDirectorConsole({ openLightboxById, closeLightbox, applyCrop
   });
 
   document.getElementById('reelReplayBtn')?.addEventListener('click', () => {
-    panel?.classList.add('is-hidden');
-    toggleBtn?.setAttribute('aria-expanded', 'false');
+    setPanelOpen(false);
     window.scrollTo({ top: 0, behavior: 'instant' });
     runPreloaderAndIntro();
   });
 
   // Stacco "LORO VS NOI" with dynamic cursor targeting for all viewport sizes
   function triggerStacco() {
-    panel?.classList.add('is-hidden');
-    toggleBtn?.setAttribute('aria-expanded', 'false');
+    setPanelOpen(false);
     if (!loroVsNoiOverlay) return;
 
     loroVsNoiOverlay.classList.remove('is-hidden');
@@ -147,8 +170,7 @@ export function initDirectorConsole({ openLightboxById, closeLightbox, applyCrop
   document.getElementById('reelAutoShowcaseBtn')?.addEventListener('click', () => {
     stopAutoShowcase();
     setState({ autoShowcaseRunning: true });
-    panel?.classList.add('is-hidden');
-    toggleBtn?.setAttribute('aria-expanded', 'false');
+    setPanelOpen(false);
     window.scrollTo({ top: 0, behavior: 'instant' });
     showToast('AUTO-SHOWCASE AVVIATO (ESC PER FERMARE)');
 
