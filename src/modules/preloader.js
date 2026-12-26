@@ -62,7 +62,7 @@ function flipDigit(el, value) {
   playTick(140);
 }
 
-export function runScoreboard() {
+export function runScoreboard(fast = false) {
   clearTimers(scoreboardTimers);
   const homeEl = document.getElementById('scoreHome');
   const awayEl = document.getElementById('scoreAway');
@@ -73,11 +73,12 @@ export function runScoreboard() {
 
   EVENT_CONFIG.scoreboardSequence.forEach((step) => {
     const targetEl = step.side === 'home' ? homeEl : awayEl;
-    scoreboardTimers.push(setTimeout(() => flipDigit(targetEl, step.value), step.delayMs));
+    const delay = fast ? Math.round(step.delayMs * 0.42) : step.delayMs;
+    scoreboardTimers.push(setTimeout(() => flipDigit(targetEl, step.value), delay));
   });
 }
 
-export function runPreloaderAndIntro() {
+export function runPreloaderAndIntro({ fast = false } = {}) {
   clearInterval(preloaderInterval);
   clearTimers(preloaderTimers);
 
@@ -104,10 +105,17 @@ export function runPreloaderAndIntro() {
   barEl.style.width = '0%';
 
   let frame = 1;
+  const tickMs = fast ? 24 : 42;
+  const holdMs = fast ? 90 : 280;
+  const heroDelayMs = fast ? 80 : 240;
+  const doneMs = fast ? 760 : 1320;
+
   preloaderInterval = setInterval(() => {
     // Slightly eased increment for a more deliberate calibration feel
     const remaining = total - frame;
-    const step = Math.max(2, Math.min(7, Math.ceil(remaining * 0.08)));
+    const step = fast
+      ? Math.max(12, Math.min(26, Math.ceil(remaining * 0.25)))
+      : Math.max(2, Math.min(7, Math.ceil(remaining * 0.08)));
     frame += step;
 
     if (frame >= total) {
@@ -118,7 +126,7 @@ export function runPreloaderAndIntro() {
       playShutter();
       playSubImpact();
 
-      // Short dramatic hold at 142/142 before parting shutter blades
+      // Hold briefly at 142/142 before parting shutter blades
       preloaderTimers.push(
         setTimeout(() => {
           window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
@@ -131,21 +139,21 @@ export function runPreloaderAndIntro() {
             setTimeout(() => {
               fitHeroHeadline();
               heroSection.classList.add('intro-active');
-              runScoreboard();
-            }, 240)
+              runScoreboard(fast);
+            }, heroDelayMs)
           );
 
           preloaderTimers.push(
             setTimeout(() => {
               preloader.classList.add('is-done');
               document.body.style.overflow = '';
-            }, 1320)
+            }, doneMs)
           );
-        }, 280)
+        }, holdMs)
       );
     } else {
       counterEl.textContent = `${String(frame).padStart(3, '0')} / ${total}`;
       barEl.style.width = `${Math.round((frame / total) * 100)}%`;
     }
-  }, 42);
+  }, tickMs);
 }
