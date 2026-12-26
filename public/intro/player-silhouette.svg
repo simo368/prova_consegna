@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1180" viewBox="0 0 720 1180" fill="none">
+  <defs>
+    <linearGradient id="shirt" x1="230" y1="250" x2="510" y2="660" gradientUnits="userSpaceOnUse"><stop stop-color="#28292b"/><stop offset=".46" stop-color="#111214"/><stop offset="1" stop-color="#090a0b"/></linearGradient>
+    <linearGradient id="stripe" x1="260" y1="310" x2="400" y2="680" gradientUnits="userSpaceOnUse"><stop stop-color="#772a30"/><stop offset="1" stop-color="#3f171b"/></linearGradient>
+    <linearGradient id="skin" x1="330" y1="110" x2="425" y2="295" gradientUnits="userSpaceOnUse"><stop stop-color="#bd987d"/><stop offset=".55" stop-color="#8d654f"/><stop offset="1" stop-color="#4f392e"/></linearGradient>
+    <linearGradient id="shorts" x1="300" y1="650" x2="450" y2="860" gradientUnits="userSpaceOnUse"><stop stop-color="#1a1b1d"/><stop offset="1" stop-color="#070809"/></linearGradient>
+    <linearGradient id="sock" x1="280" y1="800" x2="420" y2="1110" gradientUnits="userSpaceOnUse"><stop stop-color="#1a1b1d"/><stop offset="1" stop-color="#050607"/></linearGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="17"/></filter>
+  </defs>
+  <ellipse cx="360" cy="1120" rx="210" ry="28" fill="#000" opacity=".55" filter="url(#soft)"/>
+  <!-- Neck and head are one continuous silhouette, not primitive 3D geometry. -->
+  <path d="M309 95c5-39 31-63 69-64 44-1 75 28 79 73l-8 65c-5 36-32 64-69 64-40 0-68-31-72-71l1-67Z" fill="url(#skin)"/>
+  <path d="M306 121c-8-45 8-88 45-102 44-17 91-1 111 33 12 20 13 43 7 70-12-19-24-36-44-44-30 20-65 27-119 25Z" fill="#101112"/>
+  <path d="M318 225c28 30 88 38 119 0l17 68-158 10 22-78Z" fill="url(#skin)"/>
+  <!-- Jersey body and sleeves. -->
+  <path d="M274 278c-33 10-59 31-73 67l-58 177c-8 27 4 52 28 63l46 19 67-172-10 230c66 42 160 42 232 0l-15-233 66 173 45-18c24-10 35-37 25-62l-67-177c-13-34-41-57-75-67l-60-19c-31 38-79 39-111 0l-40 19Z" fill="url(#shirt)"/>
+  <path d="M264 293 216 490l-41 104c-9 24-1 48 22 58l37 16 73-190-2-161-41-24Z" fill="#17191b"/>
+  <path d="m457 295 48 195 43 104c10 23 3 48-20 59l-38 17-74-191 1-160 40-24Z" fill="#17191b"/>
+  <path d="M291 286c27 31 52 46 79 45 34-1 61-16 84-45l-1 370c-45 26-115 30-164 1l2-371Z" fill="url(#stripe)"/>
+  <path d="M338 298c8 2 17 3 27 3 11 0 21-2 30-5v373c-19 4-38 3-57-1V298Z" fill="#111315" opacity=".9"/>
+  <path d="M281 304c-13 39-27 90-37 145M447 309c15 43 29 94 39 143" stroke="#d7d1c9" stroke-opacity=".12" stroke-width="8"/>
+  <path d="M300 315c38 17 81 17 119-1" stroke="#d8d1c8" stroke-opacity=".3" stroke-width="5"/>
+  <path d="M344 376h70" stroke="#e7e2d9" stroke-opacity=".75" stroke-width="7"/>
+  <path d="M343 397h73" stroke="#e7e2d9" stroke-opacity=".48" stroke-width="4"/>
+  <text x="360" y="540" text-anchor="middle" fill="#eee9df" opacity=".8" font-family="Arial, sans-serif" font-size="106" font-weight="700" letter-spacing="-5">01</text>
+  <!-- Shorts. -->
+  <path d="M272 650c71 34 145 34 216 0l18 166c-30 31-75 44-117 32-40 12-84-1-116-31l-1-167Z" fill="url(#shorts)"/>
+  <path d="M373 687c-4 57-3 116 5 168" stroke="#8f8980" stroke-opacity=".25" stroke-width="5"/>
+  <path d="M282 673c30 17 62 25 94 26M462 672c-30 18-61 25-91 27" stroke="#8b1e24" stroke-opacity=".75" stroke-width="6"/>
+  <!-- Legs, socks and boots. -->
+  <path d="M293 818c25 15 54 20 85 14l-11 184c-1 28-14 48-40 55l-44-6c-13-2-20-13-18-26l28-221Z" fill="url(#skin)"/>
+  <path d="M411 833c30 5 56-3 80-18l29 216c3 27-10 46-37 51l-41 4c-15 1-25-10-25-25l-6-228Z" fill="url(#skin)"/>
+  <path d="m275 950 93 9-5 86c-2 23-12 37-35 42l-58-2c-15-1-23-12-18-27l23-108Z" fill="url(#sock)"/>
+  <path d="m414 957 94-8 26 110c4 16-6 28-22 29l-58 1c-22-2-33-16-34-39l-6-93Z" fill="url(#sock)"/>
+  <path d="m251 1064 120 4 12 39c4 12-4 22-19 24l-143 0c-18 0-25-12-15-25l45-42Z" fill="#090a0b"/>
+  <path d="m424 1070 111-5 38 40c11 12 4 24-14 25l-143-1c-15-1-22-10-17-23l25-36Z" fill="#090a0b"/>
+  <path d="M275 968h92M414 970h93" stroke="#8d8a85" stroke-opacity=".35" stroke-width="9"/>
+  <path d="M290 1015h70M427 1018h72" stroke="#8b1e24" stroke-opacity=".65" stroke-width="7"/>
+  <path d="M224 583c29 13 53 24 82 29M461 612c24-6 44-16 68-29" stroke="#f3e8da" stroke-opacity=".09" stroke-width="5"/>
+</svg>

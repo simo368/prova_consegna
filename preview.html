@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070809" />
+  <title>D.oltre — Preview archivio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/styles.css" />
+  <style>
+    .intro-shell { height: 100svh; }
+    .intro-stage { background: #070809; }
+    .intro-fallback-photo { opacity: .53; background-image: none; background-position: center 47%; filter: saturate(.72); }
+    .intro-vignette { background: linear-gradient(180deg,rgba(0,0,0,.52),transparent 25%,rgba(0,0,0,.14) 60%,rgba(0,0,0,.78)), linear-gradient(90deg,rgba(0,0,0,.55),transparent 60%); }
+    .intro-copy-stack { bottom: 20%; }
+    .intro-copy.is-active { opacity: 1; transform: none; }
+    .intro-progress-track i { transform: scaleX(.25); }
+    .photo-open img { object-position: center; }
+    .preview-disclaimer { display:inline-flex; gap:9px; align-items:center; padding:7px 10px; border:1px solid rgba(217,217,217,.2); color:rgba(245,245,242,.5); font:8px var(--mono); letter-spacing:.1em; }
+    .preview-disclaimer i { width:5px;height:5px;border-radius:50%;background:#8b1e24; }
+    .lightbox { display:none; }
+    .lightbox.is-open { display:flex; }
+    @media (max-width:720px) { .intro-copy-stack { bottom:22%; } }
+  </style>
+</head>
+<body>
+  <main id="top" class="site-shell">
+    <section class="intro-shell intro-shell--reduced" aria-label="Intro statica">
+      <div class="intro-stage intro-stage--reduced intro-stage--fallback">
+        <div class="intro-fallback-photo"></div><div class="intro-vignette"></div><div class="intro-grain"></div>
+        <header class="intro-topbar">
+          <a class="wordmark wordmark--intro" href="#top">D<span>.</span>oltre</a>
+          <div class="intro-match-meta"><span>ARCHIVIO FOTOGRAFICO</span><i></i><span>STADIO · NOTTE</span></div>
+          <div class="intro-edition">D.OLTRE / 001</div>
+        </header>
+        <div class="intro-copy-stack">
+          <div class="intro-copy is-active">
+            <span class="intro-copy-index">01 / 04</span>
+            <h1><span>Tutto comincia</span><span>prima del tiro.</span></h1>
+            <span class="intro-copy-note">IL DISCHETTO · IL SILENZIO</span>
+          </div>
+        </div>
+        <div class="intro-bottomline">
+          <div class="intro-scroll-cue"><span class="intro-cue-dot"></span><span>SCORRI PER ESPLORARE</span><span class="intro-cue-rule"></span></div>
+          <div class="intro-progress"><span>01 / 04</span><span class="intro-progress-track"><i></i></span><span>ARCHIVIO</span></div>
+        </div>
+        <button class="skip-intro" id="previewSkip" type="button">Salta intro <span>↘</span></button>
+      </div>
+    </section>
+
+    <section id="gallery" class="gallery-section">
+      <header class="gallery-nav">
+        <a class="gallery-nav-brand" href="#top"><span class="wordmark">D<span>.</span>oltre</span><i></i><span class="gallery-nav-match">ARCHIVIO PARTITA</span></a>
+        <nav class="gallery-tabs" aria-label="Filtri">
+          <button class="is-active" data-filter="all" type="button">Tutti gli scatti</button>
+          <button data-filter="moments" type="button">Momenti chiave</button>
+          <button data-filter="favorites" type="button">Preferiti <span id="favCount">0</span></button>
+        </nav>
+        <button class="button button--light gallery-download-all" id="previewDownload" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 20h16"/></svg><span>Scarica tutto</span></button>
+      </header>
+      <div class="gallery-inner">
+        <div class="gallery-intro">
+          <div class="gallery-intro-meta"><span class="eyebrow">PARTITA / 01</span><span class="meta-dot"></span><span class="eyebrow">DATA DA INSERIRE</span><span class="meta-dot"></span><span class="eyebrow">STADIO · NOTTE</span></div>
+          <div class="gallery-intro-main">
+            <div><h2>La partita.<br><span>Da vicino.</span></h2><p>Una partita. Quattro momenti da rivivere.</p></div>
+            <div class="gallery-intro-side"><div class="match-scoreline"><span>SQUADRA CASA</span><strong>— : —</strong><span>SQUADRA OSPITE</span></div><div class="gallery-count"><strong id="visibleCount">04</strong><span>SCATTI VISIBILI</span></div></div>
+          </div>
+          <div class="gallery-rule"><span>SCORRI PER ESPLORARE</span><i></i><span>01 — 04</span></div>
+        </div>
+        <div class="photo-grid" id="previewGrid">
+          <article class="photo-card photo-card--1" data-category="Azione" data-id="1"><div class="photo-frame"><button class="photo-open" type="button"><img src="/photos/01-duello.jpg" onerror="this.onerror=null;this.src='/public/photos/01-duello.jpg'" alt="Duello per il possesso del pallone"/><span class="photo-open-indicator">↗</span></button><div class="photo-actions"><button class="photo-action favorite" aria-label="Preferito">♡</button><button class="photo-action download" aria-label="Scarica">↓</button></div></div><div class="photo-caption"><span class="photo-caption-index">01 <i></i> 18′</span><strong>Il duello</strong><span class="photo-caption-category">AZIONE</span></div></article>
+          <article class="photo-card photo-card--2" data-category="Momenti chiave" data-id="2"><div class="photo-frame"><button class="photo-open" type="button"><img src="/photos/02-parata.jpg" onerror="this.onerror=null;this.src='/public/photos/02-parata.jpg'" alt="Il portiere si allunga per la parata"/><span class="photo-open-indicator">↗</span></button><div class="photo-actions"><button class="photo-action favorite" aria-label="Preferito">♡</button><button class="photo-action download" aria-label="Scarica">↓</button></div></div><div class="photo-caption"><span class="photo-caption-index">02 <i></i> 54′</span><strong>Un istante prima</strong><span class="photo-caption-category">MOMENTI CHIAVE</span></div></article>
+          <article class="photo-card photo-card--3" data-category="Momenti chiave" data-id="3"><div class="photo-frame"><button class="photo-open" type="button"><img src="/photos/03-esultanza.jpg" onerror="this.onerror=null;this.src='/public/photos/03-esultanza.jpg'" alt="Esultanza ravvicinata"/><span class="photo-open-indicator">↗</span></button><div class="photo-actions"><button class="photo-action favorite" aria-label="Preferito">♡</button><button class="photo-action download" aria-label="Scarica">↓</button></div></div><div class="photo-caption"><span class="photo-caption-index">03 <i></i> 54′</span><strong>L’urlo</strong><span class="photo-caption-category">MOMENTI CHIAVE</span></div></article>
+          <article class="photo-card photo-card--4" data-category="Atmosfera" data-id="4"><div class="photo-frame"><button class="photo-open" type="button"><img src="/photos/04-rete.jpg" onerror="this.onerror=null;this.src='/public/photos/04-rete.jpg'" alt="I giocatori corrono a festeggiare"/><span class="photo-open-indicator">↗</span></button><div class="photo-actions"><button class="photo-action favorite" aria-label="Preferito">♡</button><button class="photo-action download" aria-label="Scarica">↓</button></div></div><div class="photo-caption"><span class="photo-caption-index">04 <i></i> 55′</span><strong>Tutti insieme</strong><span class="photo-caption-category">ATMOSFERA</span></div></article>
+        </div>
+        <div class="gallery-endline"><span>FINE DEL RULLINO</span><span class="endline-rule"></span><span>04 / 04</span></div>
+        <footer class="gallery-footer"><div class="footer-signature"><span class="wordmark">D<span>.</span>oltre</span><span>STUDIO &amp; BEYOND</span></div><div class="footer-copy"><span>QUESTI MOMENTI RESTANO.</span><span>© D.OLTRE STUDIO</span></div><button class="footer-download" type="button">♡ Scarica i preferiti ↗</button></footer>
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox" id="previewLightbox" role="dialog" aria-modal="true" aria-label="Visualizzazione foto">
+    <div class="lightbox-topbar"><div class="lightbox-brand"><span class="wordmark">D<span>.</span>oltre</span><i></i><span>ARCHIVIO FOTOGRAFICO</span></div><div class="lightbox-top-actions"><span class="lightbox-counter" id="lightboxCount">01 / 04</span><button class="icon-button" id="closeLightbox" aria-label="Chiudi">×</button></div></div>
+    <button class="lightbox-arrow lightbox-arrow--prev" id="prevPhoto">‹</button>
+    <figure class="lightbox-figure"><img id="lightboxImage" src="/photos/01-duello.jpg" onerror="this.onerror=null;this.src='/public/photos/01-duello.jpg'" alt=""/><figcaption class="lightbox-caption"><span class="eyebrow" id="lightboxMeta">18′ · AZIONE</span><strong id="lightboxTitle">Il duello</strong></figcaption></figure>
+    <button class="lightbox-arrow lightbox-arrow--next" id="nextPhoto">›</button>
+    <div class="lightbox-bottombar"><button class="lightbox-favorite" id="lightboxFavorite">♡ <span>Aggiungi ai preferiti</span></button><div class="lightbox-download-options"><div class="format-switch"><button class="is-selected">Originale</button><button>9:16</button></div><a id="lightboxDownload" class="button button--light lightbox-download" href="/public/photos/01-duello.jpg" download>↓ Scarica HD</a></div></div>
+  </div>
+  <script>
+    const cover = new Image();
+    cover.onload = () => { document.querySelector('.intro-fallback-photo').style.backgroundImage = `url('${cover.src}')`; };
+    cover.onerror = () => { cover.onerror = null; cover.src = '/public/photos/01-duello.jpg'; };
+    cover.src = '/photos/01-duello.jpg';
+    const cards = [...document.querySelectorAll('.photo-card')];
+    const tabs = [...document.querySelectorAll('[data-filter]')];
+    const favorites = new Set();
+    const names = ['Il duello','Un istante prima','L’urlo','Tutti insieme'];
+    const minutes = ['18′','54′','54′','55′'];
+    const categories = ['AZIONE','MOMENTI CHIAVE','MOMENTI CHIAVE','ATMOSFERA'];
+    let current = 0;
+    function applyFilter(filter) {
+      cards.forEach((card) => {
+        const id = Number(card.dataset.id);
+        card.style.display = filter === 'all' || (filter === 'moments' && card.dataset.category === 'Momenti chiave') || (filter === 'favorites' && favorites.has(id)) ? '' : 'none';
+      });
+      const visible = cards.filter(card => card.style.display !== 'none').length;
+      document.getElementById('visibleCount').textContent = String(visible).padStart(2,'0');
+      tabs.forEach(tab => tab.classList.toggle('is-active', tab.dataset.filter === filter));
+    }
+    function markFavorite(id) {
+      favorites.has(id) ? favorites.delete(id) : favorites.add(id);
+      cards.forEach(card => {
+        const active = favorites.has(Number(card.dataset.id));
+        const button = card.querySelector('.favorite');
+        button.textContent = active ? '♥' : '♡';
+        button.classList.toggle('is-favorite', active);
+      });
+      document.getElementById('favCount').textContent = favorites.size;
+      document.getElementById('lightboxFavorite').innerHTML = favorites.has(current + 1) ? '♥ <span>Salvato</span>' : '♡ <span>Aggiungi ai preferiti</span>';
+    }
+    function openLightbox(index) {
+      current = index;
+      document.getElementById('lightboxImage').src = cards[index].querySelector('img').src;
+      document.getElementById('lightboxImage').alt = cards[index].querySelector('img').alt;
+      document.getElementById('lightboxTitle').textContent = names[index];
+      document.getElementById('lightboxMeta').textContent = minutes[index] + ' · ' + categories[index];
+      document.getElementById('lightboxCount').textContent = String(index+1).padStart(2,'0') + ' / 04';
+      document.getElementById('lightboxDownload').href = cards[index].querySelector('img').src;
+      document.getElementById('lightboxFavorite').innerHTML = favorites.has(index+1) ? '♥ <span>Salvato</span>' : '♡ <span>Aggiungi ai preferiti</span>';
+      document.getElementById('previewLightbox').classList.add('is-open');
+      document.body.classList.add('lightbox-open');
+    }
+    function closeLightbox() { document.getElementById('previewLightbox').classList.remove('is-open'); document.body.classList.remove('lightbox-open'); }
+    function move(step) { openLightbox((current + step + cards.length) % cards.length); }
+    cards.forEach((card,index) => {
+      card.querySelector('.photo-open').addEventListener('click', () => openLightbox(index));
+      card.querySelector('.favorite').addEventListener('click', () => markFavorite(Number(card.dataset.id)));
+      card.querySelector('.download').addEventListener('click', () => { const a=document.createElement('a'); a.href=card.querySelector('img').src; a.download='scatto-'+card.dataset.id+'.jpg'; a.click(); });
+    });
+    tabs.forEach(tab => tab.addEventListener('click', () => applyFilter(tab.dataset.filter)));
+    document.getElementById('previewSkip').addEventListener('click', () => document.getElementById('gallery').scrollIntoView({behavior:'smooth'}));
+    document.getElementById('closeLightbox').addEventListener('click', closeLightbox);
+    document.getElementById('prevPhoto').addEventListener('click', () => move(-1));
+    document.getElementById('nextPhoto').addEventListener('click', () => move(1));
+    document.getElementById('lightboxFavorite').addEventListener('click', () => markFavorite(current+1));
+    document.getElementById('previewLightbox').addEventListener('click', (event) => { if(event.target.id==='previewLightbox') closeLightbox(); });
+    document.addEventListener('keydown', (event) => { if(!document.getElementById('previewLightbox').classList.contains('is-open')) return; if(event.key==='Escape') closeLightbox(); if(event.key==='ArrowLeft') move(-1); if(event.key==='ArrowRight') move(1); });
+    document.getElementById('previewDownload').addEventListener('click', () => { cards.forEach((card,i) => { window.setTimeout(() => { const a=document.createElement('a'); a.href=card.querySelector('img').src; a.download='scatto-'+(i+1)+'.jpg'; a.click(); }, i*250); }); });
+  </script>
+</body>
+</html>
