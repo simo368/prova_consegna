@@ -1,0 +1,217 @@
+/* ==========================================================================
+   RAW VS FINAL COLOR GRADING STUDIO + LIVE RGB HISTOGRAM
+   ========================================================================== */
+
+.raw-studio-section {
+  width: 100%;
+  padding: 3.5rem var(--page-px);
+  border-top: 1px solid var(--border-hairline);
+  background: var(--bg-void);
+}
+
+.raw-studio-header {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.raw-studio-heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 2.25rem;
+  line-height: 1.05;
+  text-transform: uppercase;
+  letter-spacing: -0.015em;
+  color: var(--text-main);
+}
+
+.grade-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.grade-btn {
+  padding: 0.5rem 0.625rem;
+  border: 1px solid var(--border-hairline);
+  color: var(--text-muted);
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.grade-btn:hover {
+  color: var(--text-main);
+}
+
+.grade-btn.is-active {
+  border-color: var(--text-main);
+  background: var(--text-main);
+  color: var(--bg-void);
+}
+
+.auto-sweep-btn {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: var(--text-main);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.auto-sweep-btn:hover,
+.auto-sweep-btn.is-active {
+  background: var(--text-main);
+  color: var(--bg-void);
+}
+
+/* Split Comparison Frame */
+.compare-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid var(--border-hairline);
+  background: #0a0a0a;
+  user-select: none;
+  touch-action: none;
+}
+
+.compare-layer-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  transition: filter 0.7s var(--ease-cinema);
+}
+
+.compare-final-wrap {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Film Grades */
+.raw-layer-img {
+  filter: saturate(0.26) contrast(0.7) brightness(1.12) sepia(0.06);
+}
+
+.grade-cinema {
+  filter: saturate(1.22) contrast(1.18) brightness(0.95);
+}
+
+.grade-noir {
+  filter: grayscale(100%) contrast(1.42) brightness(0.92);
+}
+
+.grade-floodlight {
+  filter: saturate(1.28) contrast(1.14) sepia(0.18) brightness(1.03);
+}
+
+.grade-punch {
+  filter: saturate(1.38) contrast(1.28) brightness(0.98);
+}
+
+.compare-badge-left,
+.compare-badge-right {
+  position: absolute;
+  top: 0.75rem;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.compare-badge-left {
+  left: 0.75rem;
+}
+
+.compare-badge-right {
+  right: 0.75rem;
+}
+
+.compare-pill-raw {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 0.25rem 0.625rem;
+  background: rgba(0, 0, 0, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.compare-pill-final {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 0.25rem 0.625rem;
+  background: var(--text-main);
+  color: var(--bg-void);
+  font-weight: 600;
+}
+
+/* Live RGB Histogram HUD */
+.histogram-hud {
+  display: none;
+  position: absolute;
+  bottom: 0.75rem;
+  right: 0.75rem;
+  z-index: 20;
+  pointer-events: none;
+  background: rgba(0, 0, 0, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 0.5rem;
+  width: 11rem;
+}
+
+.histogram-meta {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  margin-bottom: 0.25rem;
+}
+
+.histogram-canvas {
+  width: 100%;
+  height: 2.75rem;
+  display: block;
+}
+
+/* Vertical Divider & Knob */
+.compare-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 20;
+  width: 1px;
+  background: var(--text-main);
+  pointer-events: none;
+}
+
+.compare-knob {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 2.5rem;
+  height: 2.5rem;
+  background: rgba(5, 5, 5, 0.9);
+  border: 1px solid var(--text-main);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: var(--text-main);
+}

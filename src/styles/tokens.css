@@ -1,0 +1,67 @@
+/* ==========================================================================
+   DESIGN TOKENS — D.oltre · studio & beyond
+   Centralized palette, typography, spacing, z-index, and motion curves.
+   ========================================================================== */
+:root {
+  /* Core Palette */
+  --bg-pitch: #050505;
+  --bg-void: #000000;
+  --bg-surface: #0b0b0b;
+  --text-main: #f4f4f2;
+  --text-muted: #888884;
+  --signal-red: #e1261c;
+
+  /* Borders */
+  --border-hairline: rgba(255, 255, 255, 0.12);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-medium: rgba(255, 255, 255, 0.25);
+  --border-strong: rgba(255, 255, 255, 0.42);
+
+  /* Typography */
+  --font-display: 'Anton', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-sans: 'Inter', sans-serif;
+
+  /* Layout Metrics */
+  --header-height: 48px;
+  --ruler-width: 40px;
+  --page-px: 1rem;
+  --grid-gap: 0.75rem;
+
+  /* Motion */
+  --ease-sharp: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-cinema: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-shutter: cubic-bezier(0.76, 0, 0.24, 1);
+
+  /* Z-Index Scale */
+  --z-sticky-bar: 30;
+  --z-ruler: 30;
+  --z-favorites-dock: 40;
+  --z-index-preview: 45;
+  --z-header: 50;
+  --z-modal: 50;
+  --z-console: 50;
+  --z-timeline-tooltip: 52;
+  --z-guide-9x16: 55;
+  --z-grain: 60;
+  --z-stacco: 9990;
+  --z-fake-cursor: 9994;
+  --z-toast: 9995;
+  --z-cursor: 9998;
+  --z-shutter-flash: 9999;
+  --z-preloader: 10000;
+  --z-endframe: 10005;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --page-px: 1.5rem;
+    --grid-gap: 1rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --page-px: 2.5rem;
+  }
+}

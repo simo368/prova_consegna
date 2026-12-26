@@ -1,17 +1,583 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="it">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#070809" />
-    <meta name="description" content="Un archivio fotografico di partita, firmato D.oltre Studio." />
-    <title>D.oltre — Archivio partita</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="D.oltre — studio & beyond. Matchday Client Delivery Archive · Derby Milano 24.10.2026." />
+  <title>D.oltre — studio & beyond // Derby Milano 24.10.2026</title>
+
+  <!-- Google Fonts: Anton (display ultra-condensed), JetBrains Mono (technical metadata), Inter (clean UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Modular Design System & Section Stylesheets -->
+  <link rel="stylesheet" href="./src/styles/main.css" />
+</head>
+<body>
+
+  <!-- Live Analog Film Grain Overlay -->
+  <canvas id="grainCanvas" aria-hidden="true"></canvas>
+
+  <!-- Custom Studio Viewfinder Cursor (Desktop Fine Pointer) -->
+  <div id="customCursor" aria-hidden="true">
+    <div class="cursor-crosshair">
+      <span id="cursorLabel" class="cursor-label">[ VIEW ]</span>
+    </div>
+  </div>
+
+  <!-- 9:16 Instagram Reel Safe Zone Guide (Togglable from Director's Console) -->
+  <div id="guide9x16" class="is-hidden" aria-hidden="true">
+    <div class="guide-9x16-frame"></div>
+  </div>
+
+  <!-- Camera Shutter Flash -->
+  <div id="shutterFlash" aria-hidden="true"></div>
+
+  <!-- ========================================================================
+       1. CINEMATIC APERTURE PRELOADER
+       ======================================================================== -->
+  <div id="preloader" role="status" aria-label="Caricamento archivio">
+    <div id="bladeTop" class="shutter-blade"></div>
+    <div id="bladeBottom" class="shutter-blade"></div>
+
+    <div id="preloaderHUD">
+      <div class="preloader-crosshair" aria-hidden="true">
+        <span class="preloader-crosshair-ring"></span>
+        <span class="preloader-crosshair-h"></span>
+        <span class="preloader-crosshair-v"></span>
+        <span class="signal-dot"></span>
+      </div>
+
+      <div class="preloader-meta-row">
+        <span class="brand-text">D.oltre</span>
+        <span id="preloadFrameCounter" class="text-offwhite">001 / 142</span>
+      </div>
+
+      <div class="preloader-progress-track">
+        <div id="preloadBar" class="preloader-progress-bar"></div>
+      </div>
+
+      <div class="preloader-caption">
+        <span class="brand-tagline">studio & beyond</span> · CALIBRATING RAW ARCHIVE · 45MP
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       2. TOP UTILITY BAR (Sticky, Magnetic Buttons, Split-Flap Scoreboard)
+       ======================================================================== -->
+  <header class="site-header">
+    <div class="header-inner">
+
+      <!-- Left: Brand + Live REC dot -->
+      <div class="header-brand-group">
+        <a href="#top" data-cursor="TOP" class="magnetic-el brand-link">
+          <span id="liveDot" class="signal-dot"></span>
+          <span class="brand-text">D.oltre</span>
+        </a>
+        <span class="header-delivery-meta">·</span>
+        <span class="header-delivery-meta brand-tagline">studio & beyond</span>
+      </div>
+
+      <!-- Center: Event -->
+      <div class="header-event-center">
+        <span>EVENT:</span>
+        <span class="text-offwhite">DERBY MILANO</span>
+        <span>·</span>
+        <span>24.10.2026</span>
+      </div>
+
+      <!-- Split-Flap Mechanical Scoreboard -->
+      <div class="scoreboard" aria-label="Scoreboard 2 a 1">
+        <span class="scoreboard-label">SCORE:</span>
+        <div class="scoreboard-digits">
+          <span class="flap-digit-wrap"><span id="scoreHome">0</span></span>
+          <span class="scoreboard-dash">—</span>
+          <span class="flap-digit-wrap"><span id="scoreAway">0</span></span>
+        </div>
+      </div>
+
+      <!-- Right: Download All -->
+      <div class="header-dl-wrap">
+        <button type="button" id="openDownloadAllBtn" data-cursor="EXPORT" class="magnetic-el header-dl-btn">
+          [ ↓ <span class="header-dl-full">DOWNLOAD ALL</span><span class="header-dl-short">DL</span> (142) ]
+        </button>
+      </div>
+    </div>
+    <div class="header-hairline draw-line-x">
+      <div id="headerScrollProgress" class="header-scroll-progress" aria-hidden="true"></div>
+    </div>
+  </header>
+
+  <!-- Fixed Right-Edge Vertical Camera Ruler -->
+  <aside class="camera-ruler" aria-hidden="true">
+    <div class="ruler-section-label" id="rulerSectionLabel">HERO</div>
+    <div id="rulerTicks" class="ruler-ticks">
+      <div id="rulerIndicator" class="ruler-indicator">
+        <span id="rulerLiveCounter" class="ruler-live-counter">FR.001</span>
+        <span class="ruler-needle"></span>
+      </div>
+    </div>
+    <div id="rulerPct" class="ruler-pct">00%</div>
+  </aside>
+
+  <main id="top" class="site-main">
+
+    <!-- ======================================================================
+         3. HERO SECTION — SPLIT-LETTER KINETIC TYPOGRAPHY
+         ====================================================================== -->
+    <section id="heroSection" class="hero-section">
+      <div class="hero-layout">
+        <div class="hero-headline-col">
+          <h1 id="heroHeadline" class="hero-headline" aria-label="MATCHDAY">MATCHDAY</h1>
+        </div>
+
+        <div class="hero-meta-col">
+          <div class="hero-subdisplay">
+            <span class="reveal-mask"><span class="reveal-line delay-1">THE DERBY // MILANO</span></span>
+            <span class="reveal-mask"><span class="reveal-line delay-2 hero-subdisplay-date">24.10.2026</span></span>
+          </div>
+          <div class="reveal-mask">
+            <div class="reveal-line delay-3 hero-tech-meta">
+              <p>STADIO SAN SIRO — OFFICIAL MATCH ARCHIVE</p>
+              <p class="hero-tech-spec">
+                <span>SHOT ON 45MP · RAW ARCHIVE</span>
+                <span class="text-offwhite" id="heroFrameBadge">FR.001 // 142</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-bottom-line draw-line-x"></div>
+    </section>
+
+    <!-- ======================================================================
+         4. VELOCITY-SENSITIVE INFINITE KINETIC MARQUEE
+         ====================================================================== -->
+    <div class="marquee-band" aria-hidden="true">
+      <div id="marqueeTrack" class="marquee-track">
+        <span class="marquee-chunk">DERBY MILANO // 24.10.2026 // 142 RAW FRAMES // SHOT ON 45MP // STADIO SAN SIRO // OFFICIAL ARCHIVE // <span class="text-signal">●</span> LIVE DELIVERY //</span>
+        <span class="marquee-chunk">DERBY MILANO // 24.10.2026 // 142 RAW FRAMES // SHOT ON 45MP // STADIO SAN SIRO // OFFICIAL ARCHIVE // <span class="text-signal">●</span> LIVE DELIVERY //</span>
+        <span class="marquee-chunk">DERBY MILANO // 24.10.2026 // 142 RAW FRAMES // SHOT ON 45MP // STADIO SAN SIRO // OFFICIAL ARCHIVE // <span class="text-signal">●</span> LIVE DELIVERY //</span>
+      </div>
+    </div>
+
+    <!-- ======================================================================
+         5. SCRUBBABLE MATCHDAY TIMELINE & MULTI-VIEW FILTER BAR
+         ====================================================================== -->
+    <section class="controls-sticky" aria-label="Controlli timeline e filtri galleria">
+
+      <!-- Horizontal Scrubbable Timeline with Hover Thumbnail Tooltip -->
+      <div id="timelineWrap" class="timeline-wrap no-scrollbar">
+        <div id="timelineTrackInner" class="timeline-track-inner">
+          <div class="timeline-rail"></div>
+          <div id="timelineProgress" class="timeline-progress"></div>
+
+          <button type="button" data-chapter="all" data-progress="0" data-thumb="0" class="timeline-btn timeline-btn--start is-active">
+            <span class="timeline-dot timeline-dot--primary"></span>
+            <span>00' KICKOFF</span>
+          </button>
+          <button type="button" data-chapter="12" data-progress="17" data-thumb="5" class="timeline-btn">
+            <span class="timeline-dot timeline-dot--signal"></span>
+            <span>12' GOL 1–0</span>
+          </button>
+          <button type="button" data-chapter="34" data-progress="34" data-thumb="1" class="timeline-btn">
+            <span class="timeline-dot"></span>
+            <span>34' TENSIONE</span>
+          </button>
+          <button type="button" data-chapter="45" data-progress="50" data-thumb="3" class="timeline-btn">
+            <span class="timeline-dot"></span>
+            <span>45' INTERVALLO</span>
+          </button>
+          <button type="button" data-chapter="63" data-progress="67" data-thumb="7" class="timeline-btn">
+            <span class="timeline-dot"></span>
+            <span>63' PARATA</span>
+          </button>
+          <button type="button" data-chapter="78" data-progress="83" data-thumb="0" class="timeline-btn">
+            <span class="timeline-dot timeline-dot--signal"></span>
+            <span>78' RIBALTONE 2–1</span>
+          </button>
+          <button type="button" data-chapter="90" data-progress="100" data-thumb="10" class="timeline-btn timeline-btn--end">
+            <span class="timeline-dot"></span>
+            <span>90+' FISCHIO FINALE</span>
+          </button>
+        </div>
+
+        <!-- Hover Preview Tooltip -->
+        <div id="timelineTooltip" class="timeline-tooltip is-hidden" aria-hidden="true">
+          <img id="timelineTooltipImg" src="" alt="" class="timeline-tooltip-img" />
+          <div id="timelineTooltipLabel" class="timeline-tooltip-label"></div>
+        </div>
+      </div>
+
+      <!-- Filters + View Switcher (Editorial / Grid / Index) -->
+      <div class="filter-bar">
+        <div class="filter-group" role="group" aria-label="Filtra scatti per categoria">
+          <span class="text-muted">FILTER:</span>
+          <button type="button" data-filter="all" class="filter-link magnetic-el active">ALL</button>
+          <button type="button" data-filter="highlights" class="filter-link magnetic-el">HIGHLIGHTS</button>
+          <button type="button" data-filter="first-half" class="filter-link magnetic-el">FIRST HALF</button>
+          <button type="button" data-filter="second-half" class="filter-link magnetic-el">SECOND HALF</button>
+          <button type="button" data-filter="details" class="filter-link magnetic-el">DETAILS</button>
+        </div>
+
+        <div class="view-actions-group">
+          <div class="view-switcher" role="group" aria-label="Modalità vista galleria">
+            <button type="button" data-view="editorial" class="view-btn is-active">EDITORIAL</button>
+            <button type="button" data-view="grid" class="view-btn">GRID</button>
+            <button type="button" data-view="index" class="view-btn">INDEX</button>
+          </div>
+
+          <button type="button" id="toggleFavoritesModeBtn" data-cursor="SELECT" class="magnetic-el toolbar-action-btn" aria-pressed="false">
+            [ <span id="favModeBox">□</span> SELECT ]
+          </button>
+          <button type="button" id="shareGalleryBtn" data-cursor="COPY" class="magnetic-el toolbar-action-btn">
+            [ SHARE ]
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. MULTI-VIEW GALLERY (EDITORIAL / CONTACT GRID / INDEX TABLE)
+         ====================================================================== -->
+    <section id="gallerySection" data-section="GALLERY" class="gallery-section">
+      <div id="activeFilterNotice" class="active-filter-notice is-hidden">
+        <span id="activeFilterLabel" class="text-offwhite"></span>
+        <button type="button" id="resetFiltersBtn" class="reset-filters-btn">[ MOSTRA TUTTO × ]</button>
+      </div>
+
+      <!-- Editorial & Contact Grid Container -->
+      <div id="showcaseGrid" class="showcase-grid"></div>
+      <div id="archiveGrid" class="archive-grid"></div>
+
+      <!-- INDEX Table View -->
+      <div id="indexViewContainer" class="index-view is-hidden">
+        <div class="index-header">
+          <div class="index-col-frame">FRAME</div>
+          <div class="index-col-title">TITLE</div>
+          <div class="index-col-min">MIN</div>
+          <div class="index-col-focal">FOCAL / APERTURE</div>
+          <div class="index-col-ts">TIMESTAMP</div>
+        </div>
+        <div id="indexRowsBody" class="index-rows-body"></div>
+      </div>
+    </section>
+
+    <!-- Floating Index Hover Preview -->
+    <div id="indexPreview" aria-hidden="true">
+      <img id="indexPreviewImg" src="" alt="" />
+    </div>
+
+    <!-- ======================================================================
+         7. HORIZONTAL "TOP 10 // PRONTE SUBITO" INERTIA FILMSTRIP
+         ====================================================================== -->
+    <section data-section="TOP 10" class="top10-section">
+      <div class="top10-header section-reveal">
+        <div>
+          <p class="section-eyebrow">
+            <span class="signal-dot"></span>
+            EXPRESS DELIVERY // 10 MIN POST-MATCH
+          </p>
+          <h2 class="section-heading">TOP 10 // PRONTE SUBITO</h2>
+        </div>
+        <div class="top10-actions">
+          <span id="filmstripCounter" class="text-offwhite">01 / 10</span>
+          <button type="button" id="downloadTop10Btn" data-cursor="EXPORT" class="pack-btn">
+            [ ↓ PACK IG (10) ]
+          </button>
+        </div>
+      </div>
+
+      <div id="top10Strip" data-cursor="DRAG" class="top10-strip no-scrollbar"></div>
+    </section>
+
+    <!-- ======================================================================
+         8. "RAW VS FINAL" COLOR GRADING STUDIO + LIVE RGB HISTOGRAM
+         ====================================================================== -->
+    <section id="rawCompareSection" data-section="RAW STUDIO" class="raw-studio-section">
+      <div class="raw-studio-header section-reveal">
+        <div>
+          <p class="section-eyebrow">POST-PRODUCTION // LIVE COLOR GRADING STUDIO</p>
+          <h2 class="raw-studio-heading">RAW VS FINAL</h2>
+        </div>
+
+        <div class="grade-controls" role="group" aria-label="Preset color grading">
+          <button type="button" data-grade="grade-cinema" class="grade-btn is-active" aria-pressed="true">MATCHDAY CINEMA</button>
+          <button type="button" data-grade="grade-noir" class="grade-btn" aria-pressed="false">STADIUM NOIR</button>
+          <button type="button" data-grade="grade-floodlight" class="grade-btn" aria-pressed="false">FLOODLIGHT WARM</button>
+          <button type="button" data-grade="grade-punch" class="grade-btn" aria-pressed="false">CONTRAST PUNCH</button>
+          <button type="button" id="autoSweepBtn" class="auto-sweep-btn" aria-pressed="false">
+            [ AUTO SWEEP: <span id="autoSweepState">OFF</span> ]
+          </button>
+        </div>
+      </div>
+
+      <div
+        id="compareContainer"
+        data-cursor="DRAG"
+        class="compare-container section-reveal"
+        tabindex="0"
+        role="slider"
+        aria-label="Confronto RAW vs Finale"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="50"
+      >
+        <img id="compareRawImg" src="" alt="RAW ungraded" class="compare-layer-img raw-layer-img" />
+        <div id="compareFinalWrap" class="compare-final-wrap" style="clip-path: inset(0 0 0 50%);">
+          <img id="compareFinalImg" src="" alt="Final color grade" class="compare-layer-img grade-cinema" />
+        </div>
+
+        <div class="compare-badge-left">
+          <span class="compare-pill-raw">RAW (S-LOG3)</span>
+        </div>
+        <div class="compare-badge-right">
+          <span id="compareActiveGradeBadge" class="compare-pill-final">MATCHDAY CINEMA</span>
+        </div>
+
+        <div class="histogram-hud" aria-hidden="true">
+          <div class="histogram-meta">
+            <span>RGB HISTOGRAM</span>
+            <span id="histoPct" class="text-offwhite">50%</span>
+          </div>
+          <canvas id="histogramCanvas" width="160" height="44" class="histogram-canvas"></canvas>
+        </div>
+
+        <div id="compareHandle" class="compare-handle" style="left: 50%;">
+          <div class="compare-knob">‹ ›</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div>
+          <span class="text-offwhite brand-text">D.oltre</span> · <span class="brand-tagline">studio & beyond</span> — ARCHIVIO PRIVATO CLIENTE · DERBY MILANO 24.10.2026
+        </div>
+        <div class="footer-right">
+          <span>LINK VALIDO FINO AL 24.12.2026</span>
+          <a href="#top" class="footer-top-link">[ ↑ TOP ]</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ========================================================================
+       9. DARKROOM VIEWFINDER LIGHTBOX (Crop Masks, 2.2x Loupe, Watermark, Export)
+       ======================================================================== -->
+  <div id="lightboxModal" class="lightbox-modal is-hidden" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+    <div class="lb-header">
+      <div class="lb-header-meta">
+        <span id="lbTitle" class="lb-title">01 / THE HERO SHOT</span>
+        <span class="lb-exif-sep">|</span>
+        <span id="lbExif" class="lb-exif"></span>
+      </div>
+      <button type="button" id="lbCloseBtn" class="lb-close-btn">[ × CHIUDI ]</button>
+    </div>
+
+    <div class="lb-stage-wrap">
+      <button type="button" id="lbPrevBtn" class="lb-nav-btn lb-nav-prev" aria-label="Foto precedente">←</button>
+
+      <div id="lbImageStage" data-cursor="ZOOM" class="lb-image-stage">
+        <img id="lbImage" src="" alt="Anteprima foto" class="lb-image" />
+
+        <div id="lbAfBrackets" class="lb-af-brackets" aria-hidden="true">
+          <span class="lb-af-corner lb-af-tl"></span>
+          <span class="lb-af-corner lb-af-tr"></span>
+          <span class="lb-af-corner lb-af-bl"></span>
+          <span class="lb-af-corner lb-af-br"></span>
+        </div>
+
+        <div id="lbLoupe" aria-hidden="true"></div>
+
+        <div id="lbCropOverlay" class="lb-crop-overlay is-hidden">
+          <div id="lbCropFrame" class="lb-crop-frame">
+            <span id="lbCropBadge" class="lb-crop-badge">IG 4:5</span>
+            <div id="lbThirdsGrid" class="lb-thirds-grid is-hidden" aria-hidden="true">
+              <div class="lb-thirds-v1"></div>
+              <div class="lb-thirds-v2"></div>
+              <div class="lb-thirds-h1"></div>
+              <div class="lb-thirds-h2"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="lbWatermark" class="lb-watermark is-hidden">
+          <span class="brand-text">D.oltre</span> · <span class="brand-tagline">studio & beyond</span>
+        </div>
+      </div>
+
+      <button type="button" id="lbNextBtn" class="lb-nav-btn lb-nav-next" aria-label="Foto successiva">→</button>
+    </div>
+
+    <div class="lb-footer">
+      <div class="lb-toolbar-group">
+        <span class="text-muted">MASK:</span>
+        <button type="button" data-crop="original" class="crop-btn lb-btn lb-btn--active">ORIG</button>
+        <button type="button" data-crop="1x1" class="crop-btn lb-btn">POST 1:1</button>
+        <button type="button" data-crop="4x5" class="crop-btn lb-btn">IG 4:5</button>
+        <button type="button" data-crop="9x16" class="crop-btn lb-btn">STORY 9:16</button>
+        <button type="button" data-crop="16x9" class="crop-btn lb-btn">WEB 16:9</button>
+        <button type="button" id="lbThirdsToggle" class="lb-btn">[ <span id="thirdsBox">□</span> 3RDS ]</button>
+        <button type="button" id="lbLoupeToggle" class="lb-btn">[ <span id="loupeBox">□</span> LOUPE 2.2X ]</button>
+        <button type="button" id="lbWatermarkToggle" class="lb-btn">[ <span id="wmBox">□</span> WM ]</button>
+      </div>
+
+      <div class="lb-toolbar-group">
+        <button type="button" id="lbFavToggle" class="lb-btn lb-btn--outline">[ + PREFERITI ]</button>
+        <button type="button" id="lbDownloadPrint" class="lb-btn lb-btn--outline">[ ↓ HIGH-RES PRINT ]</button>
+        <button type="button" id="lbDownloadIG" class="lb-btn lb-btn--primary">[ ↓ EXPORT SOCIAL ]</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       10. FAVORITES DOCK & EXPANDABLE REVIEW DRAWER
+       ======================================================================== -->
+  <div id="favoritesBar" class="favorites-dock" aria-live="polite">
+    <div id="favReviewDrawer" class="fav-review-drawer is-hidden">
+      <div class="fav-drawer-head">
+        <span>CONTACT SHEET SELECTION REVIEW</span>
+        <button type="button" id="closeReviewDrawerBtn" class="fav-muted-btn">[ ↓ CHIUDI ]</button>
+      </div>
+      <div id="favThumbStrip" class="fav-thumb-strip no-scrollbar"></div>
+    </div>
+
+    <div class="fav-dock-row">
+      <div class="fav-count-label"><span id="favCountNum">00</span> SELECTED</div>
+      <div class="fav-dock-actions">
+        <button type="button" id="favReviewBtn" class="fav-muted-btn">[ REVIEW ]</button>
+        <button type="button" id="favDownloadPackBtn" class="fav-dl-btn">[ ↓ DOWNLOAD ZIP ]</button>
+        <button type="button" id="favCopyLinkBtn" class="fav-link-btn">[ COPY LINK ]</button>
+        <button type="button" id="favClearBtn" class="fav-muted-btn">[ CLEAR ]</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Download Progress Modal -->
+  <div id="downloadAllModal" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="downloadModalTitle">
+    <div class="download-dialog">
+      <div class="download-dialog-head">
+        <div>
+          <p class="download-eyebrow">ARCHIVE EXPORT</p>
+          <h3 id="downloadModalTitle" class="download-title">SCARICA ARCHIVIO</h3>
+        </div>
+        <button type="button" id="closeDownloadModal" class="fav-muted-btn" aria-label="Chiudi finestra">[ × ]</button>
+      </div>
+
+      <div class="download-options">
+        <button type="button" data-pack="print" class="start-pack-dl download-pack-btn">
+          <div>
+            <div class="download-pack-title">HIGH-RES PRINT</div>
+            <div id="dlPrintMeta" class="download-pack-sub">142 JPG · 45MP · sRGB</div>
+          </div>
+          <span id="dlPrintSize" class="text-muted">2.4 GB ↓</span>
+        </button>
+        <button type="button" data-pack="social" class="start-pack-dl download-pack-btn">
+          <div>
+            <div class="download-pack-title">IG 4:5 / 9:16 PACK</div>
+            <div class="download-pack-sub">OTTIMIZZATO SOCIAL</div>
+          </div>
+          <span id="dlSocialSize" class="text-muted">186 MB ↓</span>
+        </button>
+      </div>
+
+      <div id="dlProgressWrap" class="download-progress-wrap is-hidden">
+        <div class="download-progress-meta">
+          <span id="dlStatusText">PREPARING FILES...</span>
+          <span id="dlPercentText">0%</span>
+        </div>
+        <div class="download-progress-track">
+          <div id="dlProgressBar" class="download-progress-bar"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       11. DIRECTOR'S [ REEL MODE ] CONSOLE (Fixed Bottom-Left)
+       ======================================================================== -->
+  <div id="reelControlWrap" class="reel-control-wrap">
+    <div id="reelExpandedPanel" class="reel-panel is-hidden">
+      <div class="reel-panel-head">
+        <span>DIRECTOR'S CONSOLE</span>
+        <span class="reel-ready-status"><span class="rec-dot"></span>READY</span>
+      </div>
+      <button type="button" id="reelStaccoBtn" class="reel-primary-btn">
+        ⚡ STACCO "LORO VS NOI"
+      </button>
+      <button type="button" id="reelAutoShowcaseBtn" class="reel-outline-btn">
+        ● AUTO-SHOWCASE (REC 19S)
+      </button>
+      <button type="button" id="reelReplayBtn" class="reel-ghost-btn">
+        ↻ REPLAY INTRO
+      </button>
+      <div class="reel-toggles-grid">
+        <button type="button" id="reelSoundBtn" class="reel-mini-btn">
+          SFX: <span id="soundStatus" class="text-offwhite">OFF</span>
+        </button>
+        <button type="button" id="reelGuideBtn" class="reel-mini-btn">
+          9:16: <span id="guideStatus" class="text-offwhite">OFF</span>
+        </button>
+      </div>
+      <div class="reel-brand-box">
+        <label for="brandInput" class="reel-brand-label">EDIT BRAND LIVE:</label>
+        <input id="brandInput" type="text" value="D.oltre" class="reel-brand-input" />
+      </div>
+    </div>
+
+    <button type="button" id="reelToggleBtn" data-cursor="CONSOLE" class="magnetic-el reel-toggle-btn" aria-expanded="false">
+      <span id="reelBtnDot" class="signal-dot"></span>
+      [ REEL MODE ]
+    </button>
+  </div>
+
+  <!-- ========================================================================
+       STACCO "LORO VS NOI" — DULL GENERIC CLOUD FOLDER OVERLAY
+       ======================================================================== -->
+  <div id="loroVsNoiOverlay" class="is-hidden">
+    <div class="drive-topbar">
+      <div class="drive-breadcrumb">
+        <div class="drive-folder-icon"></div>
+        <span>Il mio Drive &nbsp;&rsaquo;&nbsp; Nuova cartella (2)</span>
+      </div>
+      <button type="button" id="skipStaccoBtn" class="drive-skip-btn">Salta</button>
+    </div>
+    <div class="drive-body">
+      <div class="drive-col-label">Nome file</div>
+      <div class="drive-list">
+        <div class="drive-row"><span>IMG_8492_final2.JPG</span><span class="drive-size">14,2 MB</span></div>
+        <div id="fakeTargetRow" class="drive-row"><span>DSC_0483_copy.JPG</span><span class="drive-size">13,8 MB</span></div>
+        <div class="drive-row"><span>DSC_0484_NO_TAGLIO.JPG</span><span class="drive-size">15,1 MB</span></div>
+        <div class="drive-row"><span>Nuova cartella (2)</span><span class="drive-size">—</span></div>
+      </div>
+      <div class="drive-spinner-row">
+        <div class="drive-spinner"></div>
+        <span>Caricamento anteprima...</span>
+      </div>
+    </div>
+    <svg id="fakeCursorSvg" width="22" height="22" viewBox="0 0 24 24" style="left: 25%; top: 75%;">
+      <path d="M5 3l14 9-6 1.5L10 20 5 3z" fill="#202124" stroke="#FFFFFF" stroke-width="1.5" />
+    </svg>
+  </div>
+
+  <!-- Auto-Showcase Closing End Frame -->
+  <div id="showcaseEndFrame" class="is-hidden">
+    <p class="endframe-brand brand-text">D.oltre</p>
+    <p class="endframe-tagline brand-tagline">studio & beyond</p>
+    <h2 class="endframe-headline">
+      THIS IS HOW<br />WE DELIVER.
+    </h2>
+    <button type="button" id="closeEndFrameBtn" class="endframe-close-btn">[ × TORNA AL SITO ]</button>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast-banner is-hidden" role="status" aria-live="polite"></div>
+
+  <!-- Modular ES Entry Point -->
+  <script type="module" src="./src/modules/app.js"></script>
+</body>
 </html>

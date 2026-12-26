@@ -1,0 +1,459 @@
+/* ==========================================================================
+   VISUAL EFFECTS — FILM GRAIN, VIEWFINDER CURSOR, PRELOADER, ANIMATIONS
+   ========================================================================== */
+
+/* 1. Live Analog Film Grain Canvas */
+#grainCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: var(--z-grain);
+  opacity: 0.042;
+}
+
+/* 2. Custom Studio Viewfinder Cursor (Desktop) */
+#customCursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--z-cursor);
+  pointer-events: none;
+  transform: translate3d(-50%, -50%, 0);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  will-change: transform;
+}
+
+.cursor-crosshair {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: width 0.25s var(--ease-sharp), height 0.25s var(--ease-sharp);
+}
+
+.cursor-crosshair::before,
+.cursor-crosshair::after {
+  content: '';
+  position: absolute;
+  background: var(--text-main);
+  transition: opacity 0.18s ease, transform 0.22s var(--ease-sharp);
+}
+
+.cursor-crosshair::before {
+  width: 16px;
+  height: 1px;
+}
+
+.cursor-crosshair::after {
+  width: 1px;
+  height: 16px;
+}
+
+.cursor-label {
+  display: none;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--text-main);
+  background: rgba(5, 5, 5, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  padding: 4px 8px;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+
+#customCursor.is-labeled .cursor-crosshair::before,
+#customCursor.is-labeled .cursor-crosshair::after {
+  opacity: 0;
+  transform: scale(0.4);
+}
+
+#customCursor.is-labeled .cursor-label {
+  display: block;
+}
+
+/* 3. Aperture Shutter Preloader */
+#preloader {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-preloader);
+  pointer-events: all;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#preloader.is-done {
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.shutter-blade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50.5%;
+  background: var(--bg-void);
+  transition: transform 1.25s var(--ease-shutter);
+  will-change: transform;
+}
+
+#bladeTop {
+  top: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+#bladeBottom {
+  bottom: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+#preloader.is-opening #bladeTop {
+  transform: translateY(-102%);
+}
+
+#preloader.is-opening #bladeBottom {
+  transform: translateY(102%);
+}
+
+#preloaderHUD {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 28rem;
+  padding: 0 1.5rem;
+  text-align: center;
+  font-family: var(--font-mono);
+  transition: opacity 0.45s ease, transform 0.65s var(--ease-cinema);
+}
+
+#preloader.is-opening #preloaderHUD {
+  opacity: 0;
+  transform: scale(0.96);
+}
+
+.preloader-crosshair {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 1.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.preloader-crosshair-ring {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  animation: apertureBreath 2.6s ease-in-out infinite;
+}
+
+@keyframes apertureBreath {
+  0%,
+  100% {
+    transform: scale(0.88) rotate(0deg);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.08) rotate(90deg);
+    opacity: 0.9;
+  }
+}
+
+.preloader-crosshair-h {
+  position: absolute;
+  width: 48px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.42);
+}
+
+.preloader-crosshair-v {
+  position: absolute;
+  width: 1px;
+  height: 48px;
+  background: rgba(255, 255, 255, 0.42);
+}
+
+.preloader-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.preloader-progress-track {
+  width: 100%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.15);
+  overflow: hidden;
+}
+
+.preloader-progress-bar {
+  height: 100%;
+  background: var(--text-main);
+  width: 0;
+  transition: width 0.12s linear;
+}
+
+.preloader-caption {
+  margin-top: 0.75rem;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--text-muted);
+}
+
+/* 4. Structural Line Draw + Split-Letter Hero Reveal */
+.draw-line-x {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.55s var(--ease-cinema);
+}
+
+.intro-active .draw-line-x {
+  transform: scaleX(1);
+}
+
+.split-char-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding: 0.04em 0;
+  margin: -0.04em 0;
+}
+
+.split-char {
+  display: inline-block;
+  transform: translateY(112%);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.intro-active .split-char {
+  animation: splitCharRise 1.35s var(--ease-cinema) forwards;
+}
+
+@keyframes splitCharRise {
+  0% {
+    transform: translateY(112%);
+    opacity: 0;
+  }
+  45% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+}
+
+.reveal-mask {
+  overflow: hidden;
+  display: block;
+  padding: 0.06em 0;
+  margin: -0.06em 0;
+}
+
+.reveal-line {
+  display: block;
+  transform: translateY(112%);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.intro-active .reveal-line {
+  animation: splitCharRise 1.25s var(--ease-cinema) forwards;
+}
+
+.intro-active .reveal-line.delay-1 {
+  animation-delay: 0.34s;
+}
+
+.intro-active .reveal-line.delay-2 {
+  animation-delay: 0.5s;
+}
+
+.intro-active .reveal-line.delay-3 {
+  animation-delay: 0.68s;
+}
+
+/* Scroll-triggered Section Reveals */
+.section-reveal {
+  opacity: 0;
+  transform: translate3d(0, 34px, 0);
+  transition: opacity 1.15s var(--ease-cinema), transform 1.2s var(--ease-cinema);
+  will-change: opacity, transform;
+}
+
+.section-reveal.is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Mechanical Split-Flap Scoreboard */
+.flap-digit-wrap {
+  display: inline-block;
+  position: relative;
+  overflow: hidden;
+  height: 1.3em;
+  line-height: 1.3em;
+  width: 0.78em;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.flap-digit-wrap::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: rgba(0, 0, 0, 0.8);
+  pointer-events: none;
+}
+
+.flap-flip {
+  animation: flapMechanical 0.62s var(--ease-cinema);
+}
+
+@keyframes flapMechanical {
+  0% {
+    transform: translateY(-95%) scaleY(0.42);
+    opacity: 0.2;
+  }
+  55% {
+    transform: translateY(10%) scaleY(1.06);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0%) scaleY(1);
+    opacity: 1;
+  }
+}
+
+/* 5. Camera Shutter Flash */
+#shutterFlash {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: #ffffff;
+  z-index: var(--z-shutter-flash);
+}
+
+.shutter-flash-active {
+  animation: shutterPop 0.65s ease-out forwards;
+}
+
+@keyframes shutterPop {
+  0% {
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  42% {
+    opacity: 0.95;
+    background: #000000;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* 6. Vertical 9:16 Reel Safe Zone Guide */
+#guide9x16 {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-guide-9x16);
+  pointer-events: none;
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+}
+
+.guide-9x16-frame {
+  height: 100vh;
+  aspect-ratio: 9 / 16;
+  max-width: 100vw;
+  border-left: 1px dashed rgba(244, 244, 242, 0.45);
+  border-right: 1px dashed rgba(244, 244, 242, 0.45);
+  position: relative;
+}
+
+.guide-9x16-frame::before {
+  content: '9:16 REEL SAFE ZONE';
+  position: absolute;
+  top: 56px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  color: rgba(244, 244, 242, 0.65);
+  background: rgba(5, 5, 5, 0.7);
+  padding: 2px 6px;
+  white-space: nowrap;
+}
+
+/* 7. Optical Shutter Blink (Gallery Filter/View Switch) */
+.shutter-blink-exit {
+  opacity: 0 !important;
+  filter: blur(7px) !important;
+  transform: scale(0.985) !important;
+  transition: opacity 230ms ease, filter 230ms ease, transform 230ms ease !important;
+}
+
+.shutter-blink-enter {
+  animation: focusPullIn 620ms var(--ease-cinema) forwards;
+}
+
+@keyframes focusPullIn {
+  0% {
+    opacity: 0.08;
+    filter: blur(8px);
+    transform: scale(1.028);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0px);
+    transform: scale(1);
+  }
+}
+
+/* 8. Lightbox Autofocus Bracket Lock-in */
+@keyframes afLock {
+  0% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+  45% {
+    transform: scale(0.95);
+    opacity: 1;
+  }
+  75% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+.af-lock-active {
+  animation: afLock 0.88s var(--ease-cinema) forwards;
+}

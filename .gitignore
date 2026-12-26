@@ -1,5 +1,14 @@
-node_modules/
-dist/
+# OS & editor files
 .DS_Store
-*.tsbuildinfo
-.env*
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Logs & local environment
+*.log
+.env
+.env.*
+
+# Dependencies (if added later)
+node_modules/
